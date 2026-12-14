@@ -1,0 +1,148 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Jaugeage</title><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEGklEQVR4nO3awXXUQBBFUZnDCqfBykk4K4IgRuJgzUIcMdj+smaklv6vejcATnfN64KxeXp+eZ2Aj3y5+gDwRRyQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBHHf379/Hb1EYwQxz9zGfSxIA5IxPHX7cJgecyIAxJxTNNHq4LlMREHVhCHXBIsD+KA1D2O9fXQfHm0jmPLZ9+5j9ZxYF3fOLavhLbLo28c+FTTOO5dBj2XR9M4sEXHOB5bAw2XR8c4sFG7OPYsgG7Lo10c2K5XHPuffqvl0SiOoz7XPn00igP36hLHsc+9yfLoEgce0CKOEQ+9w/JoEQceUz+OcU+8/PKoHwceVjyO0Y+79vKoHMc5n1zhPirHgZ3KxnHmg666PMrGgf1qxnH+Uy65PGrGgUMUjOOqR1xveRSMA0epFse1z7fY8igVh8Nn43CGo5SKA8eqE4fPk/U5yU514sDhisTh9ljdzvOYInFghApxeD5Tz1PdpUIcGCQ+DucH6ny2LbLj8J++/wlXZMeBoYLjSHmUKed8LzgOjJYaR9ZzzDrtIjKOxFknnjkvjsQpz+JOHhZH3HzfyDp/UhxZk1WCbhETR9BMP5Vyl4w4Uqa5XcSNAuKImOMD/O/lHof/BPcwv511HOazO4TzHa3jwLV843B+UseyvalpHLbzGsTzvqZxwIFjHJ7PaDTDWzvGARN2cRg+oNO43d0uDvjwisPt6ZzPagJeccAKcUAyisNqo17IZw5frz7A477/+L3/D/H5JAwZbQ64cYmDF3zLZBouccAQcUAiDkjB31ZM/mIuzGJz8DG/5zATizjgiTggEQck4oBEHJCIAxJxQCIOSMQBiTggBf9uhf8JNhqbA5JFHIfsgGIcZmIRBzwRByTigBT8bYUvGqO5bA6Hf3/5MJmGSxwwRByQjOIw2aWX85mDURxwQxyQvOLw2ahXsZqAVxywYheH1dM5mdvd7eKAD8c43B7QOQxvHfy7Ff4n2GiOm2OyfEZDed7XNI7JdV4j2N7UNw5czjoO2yd1IOc7Wscxec9uP/PbPT2/vF59hs+V/E5hXsbkvzlm/nO8V8SNMuKYQqa5UcpdYuKYcma6LugWSXFMUZP9UNb5w+KY0uZ7K+7keXFMgVOeMs8cGceUNuus0y4yfs6xwvxHIKFZzFI3x8J5+s5n2yJ+cyysVkh6FrP4zbHw+Tx8TrJTnc2xuHCFlMliVjCOxWmVFGtiUTmO2dBEqmYxqx/HrUNCqR3ErV5xvLGxlT41vNE6Dqyr81UWhyMOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oD0B21+6uEUGrZOAAAAAElFTkSuQmCC"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEGklEQVR4nO3awXXUQBBFUZnDCqfBykk4K4IgRuJgzUIcMdj+smaklv6vejcATnfN64KxeXp+eZ2Aj3y5+gDwRRyQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBHHf379/Hb1EYwQxz9zGfSxIA5IxPHX7cJgecyIAxJxTNNHq4LlMREHVhCHXBIsD+KA1D2O9fXQfHm0jmPLZ9+5j9ZxYF3fOLavhLbLo28c+FTTOO5dBj2XR9M4sEXHOB5bAw2XR8c4sFG7OPYsgG7Lo10c2K5XHPuffqvl0SiOoz7XPn00igP36hLHsc+9yfLoEgce0CKOEQ+9w/JoEQceUz+OcU+8/PKoHwceVjyO0Y+79vKoHMc5n1zhPirHgZ3KxnHmg666PMrGgf1qxnH+Uy65PGrGgUMUjOOqR1xveRSMA0epFse1z7fY8igVh8Nn43CGo5SKA8eqE4fPk/U5yU514sDhisTh9ljdzvOYInFghApxeD5Tz1PdpUIcGCQ+DucH6ny2LbLj8J++/wlXZMeBoYLjSHmUKed8LzgOjJYaR9ZzzDrtIjKOxFknnjkvjsQpz+JOHhZH3HzfyDp/UhxZk1WCbhETR9BMP5Vyl4w4Uqa5XcSNAuKImOMD/O/lHof/BPcwv511HOazO4TzHa3jwLV843B+UseyvalpHLbzGsTzvqZxwIFjHJ7PaDTDWzvGARN2cRg+oNO43d0uDvjwisPt6ZzPagJeccAKcUAyisNqo17IZw5frz7A477/+L3/D/H5JAwZbQ64cYmDF3zLZBouccAQcUAiDkjB31ZM/mIuzGJz8DG/5zATizjgiTggEQck4oBEHJCIAxJxQCIOSMQBiTggBf9uhf8JNhqbA5JFHIfsgGIcZmIRBzwRByTigBT8bYUvGqO5bA6Hf3/5MJmGSxwwRByQjOIw2aWX85mDURxwQxyQvOLw2ahXsZqAVxywYheH1dM5mdvd7eKAD8c43B7QOQxvHfy7Ff4n2GiOm2OyfEZDed7XNI7JdV4j2N7UNw5czjoO2yd1IOc7Wscxec9uP/PbPT2/vF59hs+V/E5hXsbkvzlm/nO8V8SNMuKYQqa5UcpdYuKYcma6LugWSXFMUZP9UNb5w+KY0uZ7K+7keXFMgVOeMs8cGceUNuus0y4yfs6xwvxHIKFZzFI3x8J5+s5n2yJ+cyysVkh6FrP4zbHw+Tx8TrJTnc2xuHCFlMliVjCOxWmVFGtiUTmO2dBEqmYxqx/HrUNCqR3ErV5xvLGxlT41vNE6Dqyr81UWhyMOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oD0B21+6uEUGrZOAAAAAElFTkSuQmCC"><meta name="theme-color" content="#0b2a3f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f4f6;--card:#fff;--ink:#0d2230;--mute:#617482;--line:#dbe2e7;--navy:#0b2a3f;--gold:#d8a031;--fill:#e7b449;--empty:#e8edf0;--warn:#b3362b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#08151e;--card:#10242f;--ink:#e8eff3;--mute:#8ea2ae;--line:#213945;--navy:#123950;--empty:#1b333f;--fill:#c8922b;--warn:#ff8d80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#08151e;--card:#10242f;--ink:#e8eff3;--mute:#8ea2ae;--line:#213945;--navy:#123950;--empty:#1b333f;--fill:#c8922b;--warn:#ff8d80}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:520px;margin:auto;padding:12px 12px calc(84px + env(safe-area-inset-bottom,0px))}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px}
+header{background:var(--navy);color:#fff;border-radius:16px;padding:14px;border-bottom:4px solid var(--gold)}
+.day{display:flex;gap:8px}.day input{flex:1;min-width:0;text-align:center}
+.day button,.day input{background:#ffffff14;border-color:#ffffff30;color:#fff;color-scheme:dark}
+#total,.big{font:700 40px 'Barlow Semi Condensed',sans-serif;margin-top:10px}header small{opacity:.8}
+h2{display:flex;justify-content:space-between;font:700 19px 'Barlow Semi Condensed',sans-serif;margin:20px 2px 8px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.line{display:flex;justify-content:space-between;gap:8px}.line b{font:700 20px 'Barlow Semi Condensed',sans-serif}
+.meter{height:8px;background:var(--empty);border-radius:4px;overflow:hidden;margin:8px 0 6px}.meter i{display:block;height:100%;background:var(--fill)}
+.box small,.t small{color:var(--mute)}.f{display:flex;justify-content:space-between;align-items:center;gap:8px}.f input{width:150px;text-align:right}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.t{--c:#1f9d72;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:8px;min-width:0;text-align:center}
+.t.mid{--c:#e09a16}.t.low{--c:#d64b3c}.t svg{display:block;width:100%;height:112px}.truck svg{height:82px}
+.shell{fill:var(--empty);stroke:var(--mute);stroke-width:2}.liq{fill:var(--c)}.pc{font:700 20px 'Barlow Semi Condensed',sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.cab{fill:var(--navy);stroke:var(--mute)}.wheel{fill:var(--ink);stroke:var(--card);stroke-width:2}
+.t b{display:block;font:700 22px 'Barlow Semi Condensed',sans-serif}.t strong{font-weight:600}.t small{display:block;font-size:12px;min-height:32px}
+.t input{width:100%;text-align:center;margin-top:6px}.t input[data-k]{font-weight:600;font-size:18px}.t input.old{color:var(--mute);font-weight:400;border-style:dashed}
+.t input[data-n]{font-size:13px;min-height:36px}
+.t.fault{outline:2px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))}.t.fault strong::before{content:"⚠ ";color:var(--warn)}
+.bad small,.bad b{color:var(--warn)}.legend{display:flex;justify-content:center;gap:12px;font-size:12px;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+#alerts p{margin:6px 0 0;overflow-wrap:anywhere}
+.h{display:flex;justify-content:space-between;width:100%;margin-bottom:6px}.bar{display:flex;gap:6px;margin-top:12px}.bar>*{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--mute);font-weight:600;padding:8px 2px}
+nav button[aria-current]{background:var(--navy);color:#fff}
+#msg{color:var(--mute);text-align:center;font-size:13px;min-height:20px;margin-top:6px}
+</style></head><body><main>
+<header><div class="day"><button id="prev" aria-label="Jour précédent">‹</button><input type="date" id="date"><button id="next" aria-label="Jour suivant">›</button></div>
+<div id="total"></div><small id="sub"></small></header>
+<div id="msg">Chargement…</div><div class="box"><div class="line"><strong id="rolet">👁 Lecture seule</strong><button id="cfg">⚙ Appareil principal</button></div>
+<div id="panel" hidden><p><small>Réservé à l’appareil principal. Le jeton reste uniquement sur cet appareil.</small></p><input id="repo" placeholder="utilisateur/dépôt" autocapitalize="off" style="width:100%"><input id="tok" type="password" placeholder="Jeton GitHub" autocomplete="off" style="width:100%;margin-top:6px"><div class="bar"><button id="on">Activer</button><button id="off">Désactiver</button></div></div></div><div id="start"></div>
+<section id="p0"><h2>Totaux</h2><div id="alerts"></div><div id="sum"></div>
+<div class="box"><div class="f"><label for="fiche">Stock fiche (L)</label><input id="fiche" inputmode="numeric"></div><div class="line" style="margin-top:8px"><span>Écart réel − fiche</span><b id="gap"></b></div></div></section>
+<section id="p1" hidden><div class="legend"><span><i style="background:#1f9d72"></i>≥ 50 %</span><span><i style="background:#e09a16"></i>20 à 49 %</span><span><i style="background:#d64b3c"></i>&lt; 20 %</span></div></section><section id="p2" hidden><div class="legend"><span><i style="background:#1f9d72"></i>≥ 50 %</span><span><i style="background:#e09a16"></i>20 à 49 %</span><span><i style="background:#d64b3c"></i>&lt; 20 %</span></div></section>
+<section id="p3" hidden><h2>Historique</h2><div id="hist"></div><div class="bar"><button id="copy">Copier le rapport</button><button id="csv">Exporter CSV</button></div><div class="bar"><button id="bak">Sauvegarder</button><button id="res">Restaurer</button></div><input type="file" id="file" accept=".json" hidden></section>
+</main><nav><button data-p="0" aria-current="page">Totaux</button><button data-p="1">Cuves</button><button data-p="2">Camions</button><button data-p="3">Historique</button></nav>
+<script>
+const T=[[0,38,108,199,306,427,560,705,861,1026,1200,1383,1575,1773,1980,2193,2413,2643,2873,3113,3358,3609,3865,4127,4394,4666,4943,5225,5512,5803,6099,6399,6703,7012,7324,7641,7962,8286,8614,8946,9281,9620,9962,10307,10656,11009,11364,11722,12084,12448,12816,13186,13559,13935,14314,14695,15079,15466,15855,16246,16640,17037,17436,17837,18240,18646,19053,19463,19875,20289,20705,21123,21543,21965,22389,22815,23242,23671,24102,24535,24969,25405,25843,26282,26723,27165,27608,28053,28500,28948,29397,29847,30299,30752,31206,31662,32118,32576,33035,33495,33956,34418,34881,35345,35810,36276,36743,37210,37679,38148,38618,39089,39560,40033,40505,40979,41453,41928,42403,42879,43356,43832,44310,44788,45266,45745,46224,46703,47183,47663,48143,48623,49104,49585,50066,50547,51029,51510,51992,52473,52955,53436,53918,54399,54881,55362,55843,56324,56805,57286,57767,58247,58727,59206,59686,60165,60643,61122,61600,62077,62554,63030,63506,63981,64456,64930,65404,65877,66349,66821,67291,67761,68231,68699,69167,69633,70099,70564,71028,71491,71953,72414,72874,73333,73791,74247,74703,75157,75610,76062,76513,76962,77410,77856,78301,78745,79187,79627,80067,80504,80940,81374,81807,82238,82667,83095,83520,83944,84366,84786,85204,85620,86034,86446,86856,87264,87669,88073,88474,88872,89269,89663,90054,90444,90830,91214,91595,91974,92350,92723,93094,93461,93826,94187,94546,94901,95253,95602,95948,96290,96629,96964,97296,97624,97948,98268,98585,98898,99206,99510,99810,100106,100397,100684,100966,101243,101515,101782,102044,102301,102552,102797,103036,103269,103496,103716,103930,104136,104335,104526,104709,104883,105049,105204,105349,105483,105604,105711,105801,105871,105909],[0,18,51,93,143,199,262,329,402,479,561,646,736,828,925,1025,1128,1236,1343,1455,1569,1687,1807,1929,2054,2181,2311,2443,2577,2713,2852,2992,3135,3279,3426,3574,3724,3876,4030,4185,4342,4501,4661,4823,4987,5152,5318,5487,5656,5827,5999,6173,6348,6525,6702,6881,7062,7243,7426,7610,7795,7981,8168,8357,8546,8738,8928,9121,9315,9510,9705,9902,10099,10298,10497,10698,10899,11101,11304,11508,11712,11917,12124,12330,12538,12746,12956,13165,13376,13587,13799,14012,14225,14439,14653,14868,15084,15300,15517,15734,15952,16170,16389,16608,16828,17049,17269,17491,17712,17935,18157,18380,18603,18827,19051,19276,19500,19726,19951,20177,20403,20629,20856,21083,21310,21537,21765,21993,22221,22449,22678,22906,23135,23364,23593,23822,24052,24281,24511,24740,24970,25200,25430,25660,25890,26120,26350,26580,26810,27040,27270,27499,27729,27959,28189,28419,28648,28878,29107,29336,29565,29794,30023,30252,30480,30708,30936,31164,31392,31619,31846,32073,32300,32526,32752,32978,33204,33429,33654,33878,34102,34326,34549,34772,34995,35217,35438,35660,35881,36101,36321,36540,36759,36977,37195,37413,37629,37846,38061,38276,38491,38704,38918,39130,39342,39553,39764,39974,40183,40391,40599,40806,41012,41217,41422,41625,41828,42030,42231,42432,42631,42830,43027,43224,43420,43614,43808,44001,44192,44383,44572,44761,44948,45134,45319,45503,45686,45868,46048,46227,46404,46581,46756,46930,47102,47273,47443,47611,47777,47942,48106,48268,48428,48587,48744,48900,49053,49205,49355,49504,49650,49794,49937,50077,50216,50352,50486,50618,50748,50875,51000,51123,51243,51360,51475,51586,51695,51801,51904,52004,52101],[0,20,55,102,156,218,286,360,440,524,613,707,804,906,1011,1120,1232,1350,1467,1589,1714,1842,1973,2107,2243,2382,2523,2667,2813,2962,3112,3265,3421,3578,3737,3898,4062,4227,4394,4563,4734,4906,5081,5257,5434,5614,5795,5977,6161,6347,6534,6722,6912,7103,7296,7490,7685,7882,8080,8279,8479,8681,8883,9087,9292,9498,9705,9914,10123,10333,10545,10757,10970,11184,11399,11615,11832,12050,12269,12488,12709,12930,13151,13374,13597,13822,14046,14272,14498,14725,14952,15181,15409,15639,15869,16099,16330,16562,16794,17027,17260,17493,17728,17962,18197,18432,18668,18904,19141,19378,19615,19853,20091,20329,20568,20807,21046,21285,21525,21765,22005,22245,22485,22726,22967,23208,23449,23690,23931,24172,24414,24655,24897,25139,25380,25622,25863,26105,26347,26588,26830,27071,27313,27554,27795,28036,28277,28518,28758,28999,29239,29479,29719,29959,30198,30437,30676,30915,31153,31394,31628,31866,32103,32339,32575,32811,33047,33282,33516,33750,33984,34217,34450,34682,34913,35144,35375,35605,35834,36063,36291,36519,36746,36972,37197,37422,37646,37870,38092,38314,38535,38755,38975,39194,39411,39628,39844,40059,40274,40487,40699,40901,41121,41330,41538,41745,41951,42156,42360,42563,42765,42965,43164,43362,43558,43754,43948,44140,44332,44521,44710,44897,45082,45267,45449,45630,45809,45987,46163,46337,46510,46681,46850,47017,47182,47345,47507,47666,47823,47978,48131,48282,48431,48577,48721,48862,49001,49137,49271,49401,49529,49654,49777,49896,50011,50124,50233,50338,50440,50537,50631,50720,50804,50883,50957,51026,51088,51142,51188,51224,51244],[0,12,33,61,94,131,172,217,265,315,369,425,484,544,608,673,740,810,881,954,1029,1106,1184,1264,1346,1429,1513,1599,1686,1775,1865,1956,2049,2143,2238,2334,2431,2530,2629,2730,2831,2934,3037,3142,3247,3354,3461,3569,3679,3788,3899,4011,4123,4236,4350,4465,4580,4696,4813,4931,5049,5168,5287,5407,5528,5649,5771,5893,6016,6139,6263,6388,6513,6638,6764,6891,7018,7145,7273,7401,7529,7658,7787,7917,8047,8177,8308,8439,8570,8702,8834,8966,9099,9231,9364,9498,9631,9765,9898,10033,10167,10301,10436,10570,10705,10840,11043,11111,11246,11381,11517,11653,11788,11924,12060,12195,12331,12467,12603,12739,12875,13010,13146,13282,13417,13553,13689,13824,13959,14095,14230,14365,14499,14634,14769,14903,15037,15171,15307,15439,15572,15706,15839,15971,16104,16236,16368,16499,16631,16762,16892,17023,17153,17283,17412,17541,17669,17797,17925,18052,18179,18306,18432,18557,18682,18807,18931,19054,19177,19299,19421,19542,19663,19783,19902,20021,20139,20257,20374,20490,20605,20720,20834,20947,21059,21171,21282,21391,21501,21609,21716,21823,21928,22033,22136,22239,22340,22441,22540,22639,22736,22832,22927,23021,23114,23205,23295,23384,23471,23557,23641,23724,23806,23886,23964,24041,24116,24189,24260,24329,24397,24462,24525,24586,24645,24701,24755,24805,24853,24898,24939,24976,25023,25048,25058,25070]];
+T[3][106]=10975;
+const G=[['Station S1',[['S1-C1','S1 · Cuve 1',0,100000,236],['S1-C2','S1 · Cuve 2',0,100000,146],['S1-C3','S1 · Cuve 3',0,100000,108],['S1-C4','S1 · Cuve 4',0,100000,125],['S1-C5','S1 · Cuve 5',0,100000,161]]],
+['Station S2',[['S2-C1','S2 · Cuve 1',1,50000,92],['S2-C2','S2 · Cuve 2',1,50000,102]]],
+['Station S3',[['S3-C1','S3 · Cuve 1',2,50000,234],['S3-C2','S3 · Cuve 2',2,50000,93],['S3-C3','S3 · Cuve 3',3,25000,131],['S3-C4','S3 · Cuve 4',3,25000,216]]],
+['Camions',[['M51','Mer-751',-1,20000,16000],['M95','Mer-195',-1,20000,9500],['M97','Mer-897',-1,20000,16500],['SCANIA','Sca-849',-1,20000,17900],['M606903','Mer-903',-1,18000,0]]]];
+const ALL=G.flatMap(g=>g[1]),$=id=>document.getElementById(id),nf=n=>Math.round(n).toLocaleString('fr-FR');
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=iso(new Date());
+let days={},col=null,dl=null,day=today,ready=false,main=false;
+const can=()=>ready&&main;
+
+const num=s=>{s=String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫]/g,'.').replace(/[\s٬]/g,'').replace(',','.');return s===''?null:Number(s)};
+function get(d,k){let best='',v=null;for(const x in days)if(x<=d&&x>best){const y=k==='fiche'?days[x].fiche:k.startsWith('n:')?days[x].n?.[k.slice(2)]:days[x].v?.[k];if(y!=null){best=x;v=y}}return{v,from:best}}
+function liters(t,x){if(x==null)return 0;if(t[2]<0)return x;const a=T[t[2]],i=Math.floor(x);if(x>=a.length-1)return a[a.length-1];return a[i]+(a[i+1]-a[i])*(x-i)}
+const max=t=>t[2]<0?(t[3]||1e6):T[t[2]].length-1;
+const total=d=>ALL.reduce((s,t)=>s+liters(t,get(d,t[0]).v),0);
+const shift=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)};
+const signed=n=>(n>0?'+':n<0?'−':'')+nf(Math.abs(n));
+const art=(id,truck)=>truck
+?`<svg viewBox="0 0 160 82" aria-hidden="true"><clipPath id="c${id}"><rect x="4" y="10" width="106" height="48" rx="22"/></clipPath><rect class="shell" x="4" y="10" width="106" height="48" rx="22"/><rect class="liq" x="4" width="106" y="58" height="0" clip-path="url(#c${id})"/><path class="cab" d="M116 24h24l16 20v18h-40z"/><path class="shell" d="M135 29h4l10 13h-14z"/><path class="cab" d="M6 59h150v6H6z"/><circle class="wheel" cx="26" cy="68" r="10"/><circle class="wheel" cx="50" cy="68" r="10"/><circle class="wheel" cx="136" cy="68" r="10"/><text class="pc" x="57" y="41"></text></svg>`
+:`<svg viewBox="0 0 100 112" aria-hidden="true"><clipPath id="c${id}"><path d="M10 20Q50 -4 90 20V100Q50 112 10 100Z"/></clipPath><path class="shell" d="M10 20Q50 -4 90 20V100Q50 112 10 100Z"/><rect class="liq" x="10" width="80" y="106" height="0" clip-path="url(#c${id})"/><path fill="none" stroke="var(--mute)" opacity=".5" d="M10 20Q50 34 90 20M10 48Q50 60 90 48M10 76Q50 88 90 76"/><text class="pc" x="50" y="68"></text></svg>`;
+G.forEach((g,i)=>{const truck=i===3;$(truck?'p2':'p1').insertAdjacentHTML('beforeend',`<h2><span>${g[0]}</span><span id="g${i}"></span></h2><div class="grid">`+g[1].map(t=>`<div class="t${truck?' truck':''}" id="r${t[0]}"><strong>${t[1]}</strong>${art(t[0],truck)}<b></b><small></small><input inputmode="decimal" data-k="${t[0]}" aria-label="${t[1]}, ${truck?'litres':'hauteur en cm'}" placeholder="${truck?'litres':'hauteur cm'}"><input data-n="${t[0]}" maxlength="200" aria-label="Note ${t[1]}" placeholder="Note / panne"></div>`).join('')+'</div>')});
+const vol=(g,d)=>g[1].reduce((s,t)=>s+liters(t,get(d,t[0]).v),0),cap=g=>g[1].reduce((s,t)=>s+t[3],0);
+const card=(n,v,c)=>`<div class="box"><div class="line"><span>${n}</span><b>${nf(v)} L</b></div><div class="meter"><i style="width:${Math.min(100,v/c*100)}%"></i></div><div class="line"><small>${Math.round(v/c*100)} % de ${nf(c)} L</small><small>Creux ${nf(c-v)} L</small></div></div>`;
+function render(){
+ $('date').value=day;
+ for(const t of ALL){const r=$('r'+t[0]),{v,from}=get(day,t[0]),l=liters(t,v),inp=r.querySelector('input[data-k]'),ni=r.querySelector('input[data-n]'),p=get(shift(day,-1),t[0]),note=get(day,'n:'+t[0]).v||'';
+  if(document.activeElement!==inp)inp.value=v??'';if(document.activeElement!==ni)ni.value=note;inp.classList.toggle('old',from!==day);inp.disabled=ni.disabled=!can();
+  const diff=p.v==null||v==null?0:l-liters(t,p.v),ratio=l/t[3],pc=Math.min(1,ratio),truck=t[2]<0;
+  r.classList.toggle('bad',ratio>1);r.classList.toggle('low',ratio<.2);r.classList.toggle('mid',ratio>=.2&&ratio<.5);r.classList.toggle('fault',!!note);
+  r.querySelector('b').textContent=nf(l)+' L';
+  r.querySelector('small').textContent=(diff?signed(diff)+' L ':'')+(ratio>1?'Dépasse la capacité ':'')+(from&&from!==day?'Relevé du '+from.slice(8)+'/'+from.slice(5,7):'');
+  r.querySelector('.pc').textContent=Math.round(ratio*100)+' %';
+  const q=r.querySelector('.liq'),top=truck?10:8,h=(truck?48:98)*pc;q.setAttribute('height',h);q.setAttribute('y',top+(truck?48:98)-h)}
+ const faults=ALL.map(t=>[t[1],get(day,'n:'+t[0]).v]).filter(x=>x[1]);
+ $('alerts').replaceChildren();if(faults.length){const box=document.createElement('div');box.className='box';const h=document.createElement('strong');h.textContent='⚠ Pannes et notes ('+faults.length+')';box.append(h,...faults.map(([n,x])=>{const e=document.createElement('p');e.textContent=n+' : '+x;return e}));$('alerts').append(box)}
+ G.forEach((g,i)=>$('g'+i).textContent=nf(vol(g,day))+' L');
+ const tanks=G.slice(0,3);
+ $('sum').innerHTML=tanks.map(g=>card(g[0],vol(g,day),cap(g))).join('')+card('Total cuves',tanks.reduce((s,g)=>s+vol(g,day),0),tanks.reduce((s,g)=>s+cap(g),0))+card('Total camions',vol(G[3],day),cap(G[3]));
+ const tot=total(day),prev=total(shift(day,-1)),f=get(day,'fiche').v,fi=$('fiche');
+ $('total').textContent=nf(tot)+' L';$('sub').textContent='Total réel, cuves et camions'+(prev?' · '+signed(tot-prev)+' L depuis la veille':'');
+ if(document.activeElement!==fi)fi.value=f??'';fi.disabled=!can();$('gap').textContent=f==null?'—':signed(tot-f)+' L';
+ $('hist').replaceChildren(...Object.keys(days).sort().reverse().slice(0,60).map(d=>{const b=document.createElement('button');b.className='h';const a=document.createElement('span'),c=document.createElement('span');a.textContent=d.split('-').reverse().join('/');c.textContent=nf(total(d))+' L';b.append(a,c);b.onclick=()=>{day=d;tab(0)};return b}));
+ $('start').replaceChildren();
+ if(can()&&!Object.values(days).some(d=>Object.keys(d.v||{}).length)){const b=document.createElement('button');b.className='h';b.textContent='Démarrer avec les valeurs de mon fichier';b.onclick=()=>{days[day]={...days[day],v:Object.fromEntries(ALL.map(t=>[t[0],t[4]])),fiche:628900};save(day);render()};$('start').append(b)}
+}
+function tab(n){for(let i=0;i<4;i++)$('p'+i).hidden=i!==n;document.querySelectorAll('nav button').forEach((b,i)=>i===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));render();scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(+b.dataset.p));
+const say=s=>$('msg').textContent=s;
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){say('Stockage de l’appareil indisponible')}};
+const guess=()=>{const h=location.hostname;if(!h.endsWith('.github.io'))return'';const u=h.split('.')[0];return u+'/'+(location.pathname.split('/').filter((p,i)=>p&&!p.includes('.html'))[0]||h)};
+let base=read('jg_base',null),pending=read('jg_pending',{}),token=read('jg_token',''),repo=read('jg_repo','')||guess(),busy=false,timer;
+const merge=()=>days={...base,...pending};
+function save(d){pending[d]=JSON.parse(JSON.stringify(days[d]));write('jg_pending',pending);say('En attente d’envoi…');clearTimeout(timer);timer=setTimeout(sync,4000)}
+const api=(path,opt={})=>fetch('https://api.github.com/repos/'+repo+path,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',...(token?{Authorization:'Bearer '+token}:{})}});
+const enc=t=>{let b='';for(const c of new TextEncoder().encode(t))b+=String.fromCharCode(c);return btoa(b)};
+const dec=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function remote(){const r=await api('/contents/data.json?ref=data');
+ if(r.ok){const j=await r.json();return{data:JSON.parse(dec(j.content)),sha:j.sha}}
+ if(r.status===404)return{data:{}};
+ if(!token){const x=await fetch('https://raw.githubusercontent.com/'+repo+'/data/data.json',{cache:'no-store'});if(x.ok)return{data:await x.json()}}
+ throw new Error(r.status)}
+async function branch(){if((await api('/git/ref/heads/data')).ok)return;const i=await(await api('')).json(),h=await(await api('/git/ref/heads/'+i.default_branch)).json();
+ const r=await api('/git/refs',{method:'POST',body:JSON.stringify({ref:'refs/heads/data',sha:h.object.sha})});if(!r.ok)throw new Error(r.status)}
+async function sync(){if(busy)return;if(!repo){say('Ouvrez la page depuis GitHub Pages ou indiquez le dépôt');return}busy=true;
+ try{const r=await remote();base=r.data;
+  const sent=token?{...pending}:{};
+  if(Object.keys(sent).length){if(!r.sha)await branch();const next={...base,...sent};
+   const w=await api('/contents/data.json',{method:'PUT',body:JSON.stringify({message:'Relevé '+Object.keys(sent).join(', '),content:enc(JSON.stringify(next)),sha:r.sha,branch:'data'})});
+   if(!w.ok)throw new Error(w.status);base=next;for(const d in sent)if(JSON.stringify(pending[d])===JSON.stringify(sent[d]))delete pending[d];write('jg_pending',pending)}
+  write('jg_base',base);ready=true;merge();render();say(Object.keys(pending).length&&token?'En attente d’envoi…':'Synchronisé ✓ '+new Date().toLocaleTimeString('fr-FR').slice(0,5))}
+ catch(e){say(e.message==='401'?'Jeton refusé ou expiré':e.message==='403'?'Accès refusé ou limite GitHub atteinte':'Hors ligne ou erreur, nouvel essai automatique')}
+ finally{busy=false}}
+function role(){main=!!token;$('rolet').textContent=main?'✎ Appareil principal':'👁 Lecture seule';render()}
+function setNote(k,text){if(!can())return;const d=days[day]||={v:{}};d.n||={};d.n[k]=text.trim().slice(0,200);save(day);render()}
+function edit(k,raw,el){if(!can())return;const x=num(raw),t=ALL.find(a=>a[0]===k);
+ if(x!=null&&(!(x>=0)||(t&&x>max(t)))){say('Valeur refusée'+(t?', maximum '+max(t):''));el.value=get(day,k).v??'';return}
+ const d=days[day]||={v:{}};d.v||={};const o=k==='fiche'?d:d.v;if(x==null)delete o[k];else o[k]=x;save(day);render()}
+document.addEventListener('change',e=>{const{k,n}=e.target.dataset;if(k)edit(k,e.target.value,e.target);if(n)setNote(n,e.target.value)});
+$('fiche').onchange=e=>edit('fiche',e.target.value,e.target);
+document.addEventListener('focusin',e=>e.target.dataset.k&&e.target.select());
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=[...e.target.closest('section').querySelectorAll('input[data-k]')];a[a.indexOf(e.target)+1]?.focus()}});
+$('date').onchange=e=>{day=e.target.value||today;render()};
+$('prev').onclick=()=>{day=shift(day,-1);render()};$('next').onclick=()=>{day=shift(day,1);render()};
+async function give(filename,data){try{if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();return}if(!dl)throw 0;await dl.save({filename,data})}catch(e){say('Téléchargement annulé')}}
+$('copy').onclick=()=>{const s='Jaugeage du '+day.split('-').reverse().join('/')+G.map(g=>'\n\n'+g[0]+' : '+nf(vol(g,day))+' L\n'+g[1].map(t=>t[1]+' : '+nf(liters(t,get(day,t[0]).v))+' L'+(get(day,'n:'+t[0]).v?' (⚠ '+get(day,'n:'+t[0]).v+')':'')).join('\n')).join('')+'\n\nTotal réel : '+nf(total(day))+' L\nÉcart fiche : '+$('gap').textContent;navigator.clipboard.writeText(s).then(()=>say('Rapport copié ✓'),()=>say('Copie impossible'))};
+$('csv').onclick=()=>give('jaugeage.csv','\ufeffDate;'+ALL.map(t=>t[1]).join(';')+';Total;Fiche;Notes\n'+Object.keys(days).sort().map(d=>[d,...ALL.map(t=>Math.round(liters(t,get(d,t[0]).v))),Math.round(total(d)),get(d,'fiche').v??'','"'+ALL.map(t=>[t[1],get(d,'n:'+t[0]).v]).filter(x=>x[1]).map(x=>x.join(': ')).join(' | ').replace(/"/g,'""')+'"'].join(';')).join('\n'));
+$('bak').onclick=()=>give('jaugeage-backup.json',JSON.stringify(days));
+$('res').onclick=()=>can()?$('file').click():say('Réservé à l’appareil principal');
+$('file').onchange=async e=>{if(!can())return;try{const o=JSON.parse(await e.target.files[0].text());for(const d in o)if(/^\d{4}-\d\d-\d\d$/.test(d)){const v={};for(const t of ALL){const x=o[d].v?.[t[0]];if(typeof x==='number'&&x>=0&&x<=max(t))v[t[0]]=x}const n={};for(const t of ALL){const x=o[d].n?.[t[0]];if(typeof x==='string')n[t[0]]=x.slice(0,200)}days[d]={v,n};if(typeof o[d].fiche==='number')days[d].fiche=o[d].fiche;save(d)}render()}catch(x){say('Fichier non valide')}e.target.value=''};
+$('cfg').onclick=()=>{$('panel').hidden=!$('panel').hidden;$('repo').value=repo};
+$('on').onclick=async()=>{repo=$('repo').value.trim();token=$('tok').value.trim();if(!repo||!token){token=read('jg_token','');say('Indiquez le dépôt et le jeton');return}
+ try{const r=await api('');if(!r.ok||!(await r.json()).permissions?.push)throw 0}catch(e){token=read('jg_token','');say('Jeton ou dépôt non valide');return}
+ write('jg_repo',repo);write('jg_token',token);$('tok').value='';$('panel').hidden=true;role();sync()};
+$('off').onclick=()=>{token='';write('jg_token','');$('panel').hidden=true;role()};
+if(base){ready=true;merge()}
+role();sync();setInterval(()=>{if(!document.hidden)sync()},90000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden||token)sync()});
+</script></body></html>
