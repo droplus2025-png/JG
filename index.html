@@ -36,25 +36,40 @@ h2{display:flex;justify-content:space-between;font:700 19px 'Barlow Semi Condens
 #alerts p{margin:6px 0 0;overflow-wrap:anywhere}
 .h{display:flex;justify-content:space-between;width:100%;margin-bottom:6px}.bar{display:flex;gap:6px;margin-top:12px}.bar>*{flex:1}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1;border:0;background:none;color:var(--mute);font-weight:600;padding:8px 2px}
+nav button{flex:1;font-size:12.5px;border:0;background:none;color:var(--mute);font-weight:600;padding:8px 2px}
 nav button[aria-current]{background:var(--navy);color:#fff}
 #msg{color:var(--mute);text-align:center;font-size:13px;min-height:20px;margin-top:6px}
+.fm select,.fm input{width:100%}.fm label{display:block;font-size:12px;color:var(--mute);margin:8px 0 2px}select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px}
+.fm .bar button[aria-current]{background:var(--navy);color:#fff}.go{width:100%;margin-top:12px;background:var(--gold)!important;color:#0b2a3f!important;font-weight:700;border:0}
+.mv{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center}.mv small{display:block}.neg{color:var(--warn)}.x{min-height:32px;padding:2px 10px}
+.fx{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.fh{display:grid;grid-template-columns:1fr 1fr;background:var(--navy);color:#fff}.fh span{padding:8px 10px;font-size:12px}.fh b{display:block;font:700 18px 'Barlow Semi Condensed',sans-serif}
+.fg{display:grid;grid-template-columns:1fr 1fr}.fc+.fc{border-left:1px solid var(--line)}
+.ft{padding:4px 10px;font-size:11px;color:var(--mute);background:var(--bg);text-transform:uppercase;letter-spacing:.04em}
+.fr{display:flex;justify-content:space-between;gap:6px;padding:7px 10px;border-top:1px solid var(--line);font-size:13px}.fr b{font-weight:600;white-space:nowrap}.fr.old b{color:var(--mute);font-weight:400}
+.fs{padding:6px 10px;font:700 15px 'Barlow Semi Condensed',sans-serif;background:var(--bg);border-top:1px solid var(--line)}
+.mr{display:grid;grid-template-columns:96px 1fr;border-top:1px solid var(--line)}.ml{padding:8px 10px;font-weight:600;border-right:1px solid var(--line);font-size:13px}.ml small{display:block;color:var(--mute);font-weight:400}
+.mc{padding:4px 10px}.ln{padding:4px 0;font-size:13px}.ln+.ln{border-top:1px dashed var(--line)}.mt{display:block;color:var(--mute);font-size:11px}.mut{color:var(--mute)}
+.tag{display:inline-block;color:#fff;border-radius:99px;padding:0 7px;font-size:11px;font-weight:600;margin-left:4px;white-space:nowrap}
+#team input,#team select,#login input,#login select{width:100%;margin-top:6px}#team .box{margin-bottom:8px}
 </style></head><body><main>
 <header><div class="day"><button id="prev" aria-label="Jour précédent">‹</button><input type="date" id="date"><button id="next" aria-label="Jour suivant">›</button></div>
 <div id="total"></div><small id="sub"></small></header>
-<div id="msg">Chargement…</div><div id="role" class="box" hidden><div class="line"><strong id="rolet"></strong><button id="claim" hidden></button></div></div><div id="start"></div>
+<div id="msg">Chargement…</div><div id="login" class="box"></div><div id="start"></div>
 <section id="p0"><h2>Totaux</h2><div id="alerts"></div><div id="stat"></div><div id="sum"></div>
 <div class="box"><div class="f"><label for="fiche">Stock fiche (L)</label><input id="fiche" inputmode="numeric"></div><div class="line" style="margin-top:8px"><span>Écart réel − fiche</span><b id="gap"></b></div></div></section>
 <section id="p1" hidden><div class="legend"><span><i style="background:#1f9d72"></i>≥ 50 %</span><span><i style="background:#e09a16"></i>20 à 49 %</span><span><i style="background:#d64b3c"></i>&lt; 20 %</span></div></section><section id="p2" hidden><div class="legend"><span><i style="background:#1f9d72"></i>≥ 50 %</span><span><i style="background:#e09a16"></i>20 à 49 %</span><span><i style="background:#d64b3c"></i>&lt; 20 %</span></div></section>
-<section id="p3" hidden><h2>Historique</h2><div id="hist"></div><div class="bar"><button id="copy">Copier le rapport</button><button id="csv">Exporter CSV</button></div><div class="bar"><button id="bak">Sauvegarder</button><button id="res">Restaurer</button></div><input type="file" id="file" accept=".json" hidden></section>
-</main><nav><button data-p="0" aria-current="page">Totaux</button><button data-p="1">Cuves</button><button data-p="2">Camions</button><button data-p="3">Historique</button></nav>
+<section id="p3" hidden><h2>Fiche journalière</h2><div id="fj"></div><h2>Jours précédents</h2><div id="hist"></div><h2 id="teamh" hidden>Équipe</h2><div id="team"></div><div class="bar"><button id="copy">Copier la fiche</button><button id="csv">Exporter CSV</button></div><div class="bar"><button id="bak">Sauvegarder</button><button id="res">Restaurer</button></div><input type="file" id="file" accept=".json" hidden></section>
+<section id="p4" hidden><h2><span>Mouvements</span><span id="mvrole"></span></h2><div id="mvhead"></div><div id="mvform" class="fm"></div><h2><span>Opérations du jour</span></h2><div id="mvlist"></div><h2><span>Contrôle des écarts</span></h2><div id="mvctl"></div></section>
+</main><nav><button data-p="0" aria-current="page">Totaux</button><button data-p="1">Cuves</button><button data-p="2">Camions</button><button data-p="3">Historique</button><button data-p="4">Mouvements</button></nav>
+<script src="config.js"></script>
 <script>
 const T=[[0,38,108,199,306,427,560,705,861,1026,1200,1383,1575,1773,1980,2193,2413,2643,2873,3113,3358,3609,3865,4127,4394,4666,4943,5225,5512,5803,6099,6399,6703,7012,7324,7641,7962,8286,8614,8946,9281,9620,9962,10307,10656,11009,11364,11722,12084,12448,12816,13186,13559,13935,14314,14695,15079,15466,15855,16246,16640,17037,17436,17837,18240,18646,19053,19463,19875,20289,20705,21123,21543,21965,22389,22815,23242,23671,24102,24535,24969,25405,25843,26282,26723,27165,27608,28053,28500,28948,29397,29847,30299,30752,31206,31662,32118,32576,33035,33495,33956,34418,34881,35345,35810,36276,36743,37210,37679,38148,38618,39089,39560,40033,40505,40979,41453,41928,42403,42879,43356,43832,44310,44788,45266,45745,46224,46703,47183,47663,48143,48623,49104,49585,50066,50547,51029,51510,51992,52473,52955,53436,53918,54399,54881,55362,55843,56324,56805,57286,57767,58247,58727,59206,59686,60165,60643,61122,61600,62077,62554,63030,63506,63981,64456,64930,65404,65877,66349,66821,67291,67761,68231,68699,69167,69633,70099,70564,71028,71491,71953,72414,72874,73333,73791,74247,74703,75157,75610,76062,76513,76962,77410,77856,78301,78745,79187,79627,80067,80504,80940,81374,81807,82238,82667,83095,83520,83944,84366,84786,85204,85620,86034,86446,86856,87264,87669,88073,88474,88872,89269,89663,90054,90444,90830,91214,91595,91974,92350,92723,93094,93461,93826,94187,94546,94901,95253,95602,95948,96290,96629,96964,97296,97624,97948,98268,98585,98898,99206,99510,99810,100106,100397,100684,100966,101243,101515,101782,102044,102301,102552,102797,103036,103269,103496,103716,103930,104136,104335,104526,104709,104883,105049,105204,105349,105483,105604,105711,105801,105871,105909],[0,18,51,93,143,199,262,329,402,479,561,646,736,828,925,1025,1128,1236,1343,1455,1569,1687,1807,1929,2054,2181,2311,2443,2577,2713,2852,2992,3135,3279,3426,3574,3724,3876,4030,4185,4342,4501,4661,4823,4987,5152,5318,5487,5656,5827,5999,6173,6348,6525,6702,6881,7062,7243,7426,7610,7795,7981,8168,8357,8546,8738,8928,9121,9315,9510,9705,9902,10099,10298,10497,10698,10899,11101,11304,11508,11712,11917,12124,12330,12538,12746,12956,13165,13376,13587,13799,14012,14225,14439,14653,14868,15084,15300,15517,15734,15952,16170,16389,16608,16828,17049,17269,17491,17712,17935,18157,18380,18603,18827,19051,19276,19500,19726,19951,20177,20403,20629,20856,21083,21310,21537,21765,21993,22221,22449,22678,22906,23135,23364,23593,23822,24052,24281,24511,24740,24970,25200,25430,25660,25890,26120,26350,26580,26810,27040,27270,27499,27729,27959,28189,28419,28648,28878,29107,29336,29565,29794,30023,30252,30480,30708,30936,31164,31392,31619,31846,32073,32300,32526,32752,32978,33204,33429,33654,33878,34102,34326,34549,34772,34995,35217,35438,35660,35881,36101,36321,36540,36759,36977,37195,37413,37629,37846,38061,38276,38491,38704,38918,39130,39342,39553,39764,39974,40183,40391,40599,40806,41012,41217,41422,41625,41828,42030,42231,42432,42631,42830,43027,43224,43420,43614,43808,44001,44192,44383,44572,44761,44948,45134,45319,45503,45686,45868,46048,46227,46404,46581,46756,46930,47102,47273,47443,47611,47777,47942,48106,48268,48428,48587,48744,48900,49053,49205,49355,49504,49650,49794,49937,50077,50216,50352,50486,50618,50748,50875,51000,51123,51243,51360,51475,51586,51695,51801,51904,52004,52101],[0,20,55,102,156,218,286,360,440,524,613,707,804,906,1011,1120,1232,1350,1467,1589,1714,1842,1973,2107,2243,2382,2523,2667,2813,2962,3112,3265,3421,3578,3737,3898,4062,4227,4394,4563,4734,4906,5081,5257,5434,5614,5795,5977,6161,6347,6534,6722,6912,7103,7296,7490,7685,7882,8080,8279,8479,8681,8883,9087,9292,9498,9705,9914,10123,10333,10545,10757,10970,11184,11399,11615,11832,12050,12269,12488,12709,12930,13151,13374,13597,13822,14046,14272,14498,14725,14952,15181,15409,15639,15869,16099,16330,16562,16794,17027,17260,17493,17728,17962,18197,18432,18668,18904,19141,19378,19615,19853,20091,20329,20568,20807,21046,21285,21525,21765,22005,22245,22485,22726,22967,23208,23449,23690,23931,24172,24414,24655,24897,25139,25380,25622,25863,26105,26347,26588,26830,27071,27313,27554,27795,28036,28277,28518,28758,28999,29239,29479,29719,29959,30198,30437,30676,30915,31153,31394,31628,31866,32103,32339,32575,32811,33047,33282,33516,33750,33984,34217,34450,34682,34913,35144,35375,35605,35834,36063,36291,36519,36746,36972,37197,37422,37646,37870,38092,38314,38535,38755,38975,39194,39411,39628,39844,40059,40274,40487,40699,40901,41121,41330,41538,41745,41951,42156,42360,42563,42765,42965,43164,43362,43558,43754,43948,44140,44332,44521,44710,44897,45082,45267,45449,45630,45809,45987,46163,46337,46510,46681,46850,47017,47182,47345,47507,47666,47823,47978,48131,48282,48431,48577,48721,48862,49001,49137,49271,49401,49529,49654,49777,49896,50011,50124,50233,50338,50440,50537,50631,50720,50804,50883,50957,51026,51088,51142,51188,51224,51244],[0,12,33,61,94,131,172,217,265,315,369,425,484,544,608,673,740,810,881,954,1029,1106,1184,1264,1346,1429,1513,1599,1686,1775,1865,1956,2049,2143,2238,2334,2431,2530,2629,2730,2831,2934,3037,3142,3247,3354,3461,3569,3679,3788,3899,4011,4123,4236,4350,4465,4580,4696,4813,4931,5049,5168,5287,5407,5528,5649,5771,5893,6016,6139,6263,6388,6513,6638,6764,6891,7018,7145,7273,7401,7529,7658,7787,7917,8047,8177,8308,8439,8570,8702,8834,8966,9099,9231,9364,9498,9631,9765,9898,10033,10167,10301,10436,10570,10705,10840,11043,11111,11246,11381,11517,11653,11788,11924,12060,12195,12331,12467,12603,12739,12875,13010,13146,13282,13417,13553,13689,13824,13959,14095,14230,14365,14499,14634,14769,14903,15037,15171,15307,15439,15572,15706,15839,15971,16104,16236,16368,16499,16631,16762,16892,17023,17153,17283,17412,17541,17669,17797,17925,18052,18179,18306,18432,18557,18682,18807,18931,19054,19177,19299,19421,19542,19663,19783,19902,20021,20139,20257,20374,20490,20605,20720,20834,20947,21059,21171,21282,21391,21501,21609,21716,21823,21928,22033,22136,22239,22340,22441,22540,22639,22736,22832,22927,23021,23114,23205,23295,23384,23471,23557,23641,23724,23806,23886,23964,24041,24116,24189,24260,24329,24397,24462,24525,24586,24645,24701,24755,24805,24853,24898,24939,24976,25023,25048,25058,25070],[0,13,38,71,109,153,202,255,312,372,437,504,574,648,724,804,885,970,1057,1146,1238,1332,1428,1526,1627,1730,1834,1941,2049,2160,2272,2386,2502,2620,2739,2860,2982,3105,3230,3356,3482,3609,3738,3867,3996,4127,4258,4389,4521,4654,4786,4920,5053,5187,5321,5456,5591,5726,5861,5997,6132,6268,6405,6541,6678,6815,6952,7089,7226,7364,7502,7640,7778,7916,8054,8193,8332,8470,8609,8748,8887,9026,9165,9304,9444,9583,9722,9862,10001,10141,10280,10420,10559,10698,10838,10977,11117,11256,11395,11535,11674,11814,11953,12092,12231,12371,12510,12649,12787,12926,13065,13203,13342,13480,13618,13756,13894,14031,14169,14306,14443,14580,14717,14853,14990,15126,15261,15397,15532,15667,15802,15937,16071,16205,16338,16472,16605,16737,16869,17001,17132,17262,17392,17521,17649,17776,17903,18028,18153,18276,18398,18519,18638,18756,18872,18986,19098,19209,19317,19424,19529,19631,19732,19830,19926,20020,20112,20201,20288,20373,20455,20534,20610,20682,20754,20822,20886,20946,21003,21056,21105,21149,21188,21221,21246,21260],[0,0,161,195,250,312,367,417,468,523,584,648,713,777,843,915,993,1075,1158,1241,1321,1401,1483,1567,1655,1744,1835,1928,2022,2118,2215,2313,2413,2513,2616,2719,2824,2930,3037,3145,3255,3366,3478,3591,3705,3820,3936,4053,4171,4290,4410,4530,4652,4774,4896,5020,5144,5269,5394,5520,5646,5773,5900,6028,6156,6284,6414,6543,6673,6804,6935,7066,7198,7330,7463,7596,7729,7863,7997,8130,8264,8399,8533,8667,8801,8935,9069,9202,9336,9469,9602,9735,9868,10000,10133,10265,10396,10528,10659,10790,10921,11051,11181,11311,11441,11571,11700,11830,11959,12088,12217,12346,12476,12605,12734,12863,12992,13121,13249,13377,13504,13631,13758,13884,14008,14133,14256,14378,14499,14619,14738,14857,14974,15091,15207,15322,15436,15549,15662,15774,15886,15997,16107,16216,16323,16430,16534,16637,16738,16837,16933,17028,17121,17211,17300,17387,17473,17556,17638,17718,17797,17873,17946,18012,18090,18133]];
 T[3][106]=10975;
 const G=[['Station S1',[['S1-C1','S1 · Cuve 1',0,100000,236],['S1-C2','S1 · Cuve 2',0,100000,146],['S1-C3','S1 · Cuve 3',0,100000,108],['S1-C4','S1 · Cuve 4',0,100000,125],['S1-C5','S1 · Cuve 5',0,100000,161]]],
 ['Station S2',[['S2-C1','S2 · Cuve 1',1,50000,92],['S2-C2','S2 · Cuve 2',1,50000,102]]],
 ['Station S3',[['S3-C1','S3 · Cuve 1',2,50000,234],['S3-C2','S3 · Cuve 2',2,50000,93],['S3-C3','S3 · Cuve 3',3,25000,131],['S3-C4','S3 · Cuve 4',3,25000,216]]],
-['Camions',[['M51','Mercedes 603751',-1,20000,16000],['M95','Mercedes 603195',-1,20000,9500],['M97','Mercedes 603897',-1,20000,16500],['M903','Mercedes 606903',5,18000,0],['SCA849','Scania 606849',4,20000,146]]]];
+['Camions',[['M51','Mercedes 603751',-1,20000,16000,'M'],['M95','Mercedes 603195',-1,20000,9500,'M'],['M97','Mercedes 603897',-1,20000,16500,'M'],['M903','Mercedes 606903',5,18000,0,'A'],['SCA849','Scania 606849',4,20000,146,'S']]]];
 const TRUCK=new Set(G[3][1].map(t=>t[0]));
 const MIG={SCANIA:['SCA849',4],M606903:['M903',5]};
 function l2cm(l,ti){const a=T[ti];if(!(l>0))return 0;if(l>=a[a.length-1])return a.length-1;let i=0;while(a[i+1]<=l)i++;return Math.round((i+(l-a[i])/(a[i+1]-a[i]))*10)/10}
@@ -63,6 +78,7 @@ const ALL=G.flatMap(g=>g[1]),$=id=>document.getElementById(id),nf=n=>Math.round(
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=iso(new Date());
 let days={},col=null,dl=null,day=today,ready=false,main=false,owner=false,mainDev=null,meta=null,uid=null,synced=false;
 const can=()=>ready&&main;
+let mvts=[],gerant=false,distrib=false,mvc=null,opSel='C',formKey='',sure2=null;
 let dev;try{dev=localStorage.getItem('jgdev');if(!dev){dev=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('jgdev',dev)}}catch(e){dev='tmp'+Math.random().toString(36).slice(2)}
 const num=s=>{s=String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫]/g,'.').replace(/[\s٬]/g,'').replace(',','.');return s===''?null:Number(s)};
 function get(d,k){let best='',v=null;for(const x in days)if(x<=d&&x>best){const y=k==='fiche'?days[x].fiche:k.startsWith('n:')?days[x].n?.[k.slice(2)]:k.startsWith('s:')?days[x].s?.[k.slice(2)]:days[x].v?.[k];if(y!=null){best=x;v=y}}return{v,from:best}}
@@ -74,10 +90,11 @@ const signed=n=>(n>0?'+':n<0?'−':'')+nf(Math.abs(n));
 const SL={D:'Disponible',M:'Mission',A:'Attente réparation',I:'Indisponible'};
 const stOf=t=>get(day,'s:'+t[0]).v||'D',stl=t=>stOf(t)!=='D'?' ['+SL[stOf(t)]+']':'';
 const sel=(id,truck)=>`<select class="st" data-sid="${id}" aria-label="Statut ${id}">`+Object.entries(SL).filter(([c])=>truck||c!=='M').map(([c,l])=>`<option value="${c}">${l}</option>`).join('')+'</select>';
-const art=(id,truck)=>truck
-?`<svg viewBox="0 0 160 82" aria-hidden="true"><clipPath id="c${id}"><rect x="4" y="10" width="106" height="48" rx="22"/></clipPath><rect class="shell" x="4" y="10" width="106" height="48" rx="22"/><rect class="liq" x="4" width="106" y="58" height="0" clip-path="url(#c${id})"/><path class="cab" d="M116 24h24l16 20v18h-40z"/><path class="shell" d="M135 29h4l10 13h-14z"/><path class="cab" d="M6 59h150v6H6z"/><circle class="wheel" cx="26" cy="68" r="10"/><circle class="wheel" cx="50" cy="68" r="10"/><circle class="wheel" cx="136" cy="68" r="10"/><text class="pc" x="57" y="41"></text></svg>`
+const CAB={S:`<path style="fill:#cfd8de;stroke:var(--mute)" d="M114 26h30l12 20v16h-42z"/><path class="shell" d="M138 30h6l8 14h-14z"/><path style="fill:#2f6fd0" d="M114 52h42v4h-42z"/>`,M:`<path style="fill:#c8b27a;stroke:var(--mute)" d="M114 22h22v40h-22z"/><path style="fill:#b59d63;stroke:var(--mute)" d="M136 40h20v22h-20z"/><path class="shell" d="M118 26h14v14h-14z"/><path d="M146 44v14M150 44v14M154 44v14" stroke="var(--ink)" opacity=".5"/>`,A:`<path style="fill:#6b7358;stroke:var(--mute)" d="M114 18h30l12 18v26h-42z"/><path class="shell" d="M118 22h22l8 14h-30z"/><rect x="146" y="48" width="8" height="8" fill="#f28c1c"/><path d="M114 56h22" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/>`};
+const art=(id,truck,ty)=>truck
+?`<svg viewBox="0 0 160 82" aria-hidden="true"><clipPath id="c${id}"><rect x="4" y="10" width="106" height="48" rx="22"/></clipPath><rect class="shell" x="4" y="10" width="106" height="48" rx="22"/><rect class="liq" x="4" width="106" y="58" height="0" clip-path="url(#c${id})"/>${CAB[ty]||CAB.S}<path class="cab" d="M6 59h150v6H6z"/><circle class="wheel" cx="26" cy="68" r="10"/><circle class="wheel" cx="50" cy="68" r="10"/><circle class="wheel" cx="136" cy="68" r="10"/><text class="pc" x="57" y="41"></text></svg>`
 :`<svg viewBox="0 0 100 112" aria-hidden="true"><clipPath id="c${id}"><path d="M10 20Q50 -4 90 20V100Q50 112 10 100Z"/></clipPath><path class="shell" d="M10 20Q50 -4 90 20V100Q50 112 10 100Z"/><rect class="liq" x="10" width="80" y="106" height="0" clip-path="url(#c${id})"/><path fill="none" stroke="var(--mute)" opacity=".5" d="M10 20Q50 34 90 20M10 48Q50 60 90 48M10 76Q50 88 90 76"/><text class="pc" x="50" y="68"></text></svg>`;
-G.forEach((g,i)=>{const truck=i===3;$(truck?'p2':'p1').insertAdjacentHTML('beforeend',`<h2><span>${g[0]}</span><span id="g${i}"></span></h2><div class="grid">`+g[1].map(t=>`<div class="t${truck?' truck':''}" id="r${t[0]}"><strong>${t[1]}</strong>${sel(t[0],truck)}${art(t[0],truck)}<b></b><small></small><input inputmode="decimal" data-k="${t[0]}" aria-label="${t[1]}, ${t[2]<0?'litres':'hauteur en cm'}" placeholder="${t[2]<0?'litres':'hauteur cm'}"><input data-n="${t[0]}" maxlength="200" aria-label="Note ${t[1]}" placeholder="Note / panne"></div>`).join('')+'</div>')});
+G.forEach((g,i)=>{const truck=i===3;$(truck?'p2':'p1').insertAdjacentHTML('beforeend',`<h2><span>${g[0]}</span><span id="g${i}"></span></h2><div class="grid">`+g[1].map(t=>`<div class="t${truck?' truck':''}" id="r${t[0]}"><strong>${t[1]}</strong>${sel(t[0],truck)}${art(t[0],truck,t[5])}<b></b><small></small><input inputmode="decimal" data-k="${t[0]}" aria-label="${t[1]}, ${t[2]<0?'litres':'hauteur en cm'}" placeholder="${t[2]<0?'litres':'hauteur cm'}"><input data-n="${t[0]}" maxlength="200" aria-label="Note ${t[1]}" placeholder="Note / panne"></div>`).join('')+'</div>')});
 const vol=(g,d)=>g[1].reduce((s,t)=>s+liters(t,get(d,t[0]).v),0),cap=g=>g[1].reduce((s,t)=>s+t[3],0);
 const card=(n,v,c)=>`<div class="box"><div class="line"><span>${n}</span><b>${nf(v)} L</b></div><div class="meter"><i style="width:${Math.min(100,v/c*100)}%"></i></div><div class="line"><small>${Math.round(v/c*100)} % de ${nf(c)} L</small><small>Creux ${nf(c-v)} L</small></div></div>`;
 function render(){
@@ -88,7 +105,7 @@ function render(){
   const st=stOf(t),se=r.querySelector('select');r.dataset.st=st;se.dataset.st=st;if(document.activeElement!==se)se.value=st;se.disabled=!can();
   r.classList.toggle('bad',ratio>1);r.classList.toggle('none',v==null);r.classList.toggle('low',v!=null&&ratio<.2);r.classList.toggle('mid',ratio>=.2&&ratio<.5);r.classList.toggle('fault',!!note);
   r.querySelector('b').textContent=v==null?'—':nf(l)+' L';
-  r.querySelector('small').textContent=(truck&&t[2]>=0?'saisie en cm · ':'')+(v==null?'Non relevé':(diff?signed(diff)+' L ':'')+(ratio>1?'Dépasse la capacité ':'')+(from&&from!==day?'Relevé du '+from.slice(8)+'/'+from.slice(5,7):''));
+  r.querySelector('small').textContent=[truck&&t[2]>=0?'saisie en cm':'',v==null?'Non relevé':'',v!=null&&diff?signed(diff)+' L':'',v!=null&&ratio>1?'Dépasse la capacité':'',v!=null&&from&&from!==day?'Relevé du '+from.slice(8)+'/'+from.slice(5,7):''].filter(Boolean).join(' · ');
   r.querySelector('.pc').textContent=v==null?'—':Math.round(ratio*100)+' %';
   const q=r.querySelector('.liq'),top=truck?10:8,h=(truck?48:98)*pc;q.setAttribute('height',h);q.setAttribute('y',top+(truck?48:98)-h)}
  const cnt=ts=>{const c={};ts.forEach(t=>{c[stOf(t)]=(c[stOf(t)]||0)+1});return Object.keys(SL).filter(k=>c[k]).map(k=>`<span class="chip" data-st="${k}">${c[k]} ${SL[k]}</span>`).join('')};
@@ -101,17 +118,17 @@ function render(){
  const tot=total(day),prev=total(shift(day,-1)),f=get(day,'fiche').v,fi=$('fiche');
  $('total').textContent=nf(tot)+' L';$('sub').textContent='Total réel, cuves et camions'+(ALL.some(t=>get(day,t[0]).v==null)?' · ⚠ '+ALL.filter(t=>get(day,t[0]).v==null).length+' non relevés':'')+(prev?' · '+signed(tot-prev)+' L depuis la veille':'');
  if(document.activeElement!==fi)fi.value=f??'';fi.disabled=!can();$('gap').textContent=f==null?'—':signed(tot-f)+' L';
- $('hist').replaceChildren(...Object.keys(days).sort().reverse().slice(0,60).map(d=>{const b=document.createElement('button');b.className='h';const a=document.createElement('span'),c=document.createElement('span');a.textContent=d.split('-').reverse().join('/');c.textContent=nf(total(d))+' L';b.append(a,c);b.onclick=()=>{day=d;tab(0)};return b}));
+ $('hist').replaceChildren(...Object.keys(days).sort().reverse().slice(0,60).map(d=>{const b=document.createElement('button');b.className='h';const a=document.createElement('span'),c=document.createElement('span');a.textContent=d.split('-').reverse().join('/');c.textContent=nf(total(d))+' L';b.append(a,c);b.onclick=()=>{day=d;render();scrollTo(0,0)};return b}));
  $('start').replaceChildren();
  if(can()&&!Object.values(days).some(d=>Object.keys(d.v||{}).length)){const b=document.createElement('button');b.className='h';b.textContent='Démarrer avec les valeurs de mon fichier';b.onclick=()=>{days[day]={...days[day],v:Object.fromEntries(ALL.map(t=>[t[0],t[4]])),fiche:628900};save(day);render()};$('start').append(b)}
 }
-function tab(n){for(let i=0;i<4;i++)$('p'+i).hidden=i!==n;document.querySelectorAll('nav button').forEach((b,i)=>i===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));render();scrollTo(0,0)}
+function tab(n){for(let i=0;i<5;i++)$('p'+i).hidden=i!==n;document.querySelectorAll('nav button').forEach((b,i)=>i===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));render();scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(+b.dataset.p));
 const say=s=>$('msg').textContent=s;
-let queue=Promise.resolve();
 function save(d){const data=JSON.parse(JSON.stringify(days[d]||{v:{}}));
- try{localStorage.setItem('jg',JSON.stringify(days))}catch(e){}
- if(col){say('Enregistrement…');queue=queue.then(()=>col.doc(d).set(data)).then(()=>say('Enregistré ✓'),()=>say('Échec de l’enregistrement. Faites une sauvegarde.'))}else say('Enregistré sur cet appareil seulement')}
+ if(!CFG.url){try{localStorage.setItem('jg',JSON.stringify(days))}catch(e){}say('Enregistré sur cet appareil seulement');return}
+ writing++;say('Enregistrement…');
+ rpc('save_day',{...au(),p_date:d,p_doc:data}).then(chk).then(()=>say('Enregistré ✓'),e=>{say(emsg(e)+' : modification annulée');pull(true)}).finally(()=>{writing--})}
 function setNote(k,text){if(!can())return;const d=days[day]||={v:{}};d.n||={};d.n[k]=text.trim().slice(0,200);save(day);render()}
 function setStatus(k,v){if(!can()||!SL[v])return;const d=days[day]||={v:{}};d.s||={};d.s[k]=v;save(day);render()}
 function edit(k,raw,el){if(!can())return;const x=num(raw),t=ALL.find(a=>a[0]===k);
@@ -124,28 +141,147 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=[...e.target
 $('date').onchange=e=>{day=e.target.value||today;render()};
 $('prev').onclick=()=>{day=shift(day,-1);render()};$('next').onclick=()=>{day=shift(day,1);render()};
 async function give(filename,data){try{if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();return}if(!dl)throw 0;await dl.save({filename,data})}catch(e){say('Téléchargement annulé')}}
-$('copy').onclick=()=>{const s='Jaugeage du '+day.split('-').reverse().join('/')+G.map(g=>'\n\n'+g[0]+' : '+nf(vol(g,day))+' L\n'+g[1].map(t=>t[1]+' : '+nf(liters(t,get(day,t[0]).v))+' L'+stl(t)+(get(day,'n:'+t[0]).v?' (⚠ '+get(day,'n:'+t[0]).v+')':'')).join('\n')).join('')+'\n\nTotal réel : '+nf(total(day))+' L\nÉcart fiche : '+$('gap').textContent;navigator.clipboard.writeText(s).then(()=>say('Rapport copié ✓'),()=>say('Copie impossible'))};
+$('copy').onclick=()=>navigator.clipboard.writeText(reportText()).then(()=>say('Fiche copiée ✓'),()=>say('Copie impossible'));
 $('csv').onclick=()=>give('jaugeage.csv','\ufeffDate;'+ALL.map(t=>t[1]).join(';')+';Total;Fiche;Notes\n'+Object.keys(days).sort().map(d=>[d,...ALL.map(t=>Math.round(liters(t,get(d,t[0]).v))),Math.round(total(d)),get(d,'fiche').v??'','"'+ALL.map(t=>[t[1],get(d,'n:'+t[0]).v]).filter(x=>x[1]).map(x=>x.join(': ')).join(' | ').replace(/"/g,'""')+'"'].join(';')).join('\n'));
 $('bak').onclick=()=>give('jaugeage-backup.json',JSON.stringify(days));
 $('res').onclick=()=>can()?$('file').click():say('Réservé à l’appareil principal');
 $('file').onchange=async e=>{if(!can())return;try{const o=JSON.parse(await e.target.files[0].text());for(const d in o)if(/^\d{4}-\d\d-\d\d$/.test(d)){migrate(o[d]);const v={};for(const t of ALL){const x=o[d].v?.[t[0]];if(typeof x==='number'&&x>=0&&x<=max(t))v[t[0]]=x}const n={};for(const t of ALL){const x=o[d].n?.[t[0]];if(typeof x==='string')n[t[0]]=x.slice(0,200)}const st={};for(const t of ALL){const x=o[d].s?.[t[0]];if(typeof x==='string'&&SL[x])st[t[0]]=x}days[d]={v,n,s:st};if(typeof o[d].fiche==='number')days[d].fiche=o[d].fiche;save(d)}render()}catch(x){say('Fichier non valide')}e.target.value=''};
-function local(){try{days=JSON.parse(localStorage.getItem('jg'))||{}}catch(e){}Object.values(days).forEach(migrate);ready=main=true;say('Mode local, sans synchronisation');render()}
-let sure=false;
-function role(){$('role').hidden=!col;$('rolet').textContent=main?'✎ Appareil principal':'👁 Lecture seule';const b=$('claim');b.hidden=!owner||main;b.textContent=sure?'Confirmer ?':'Définir comme principal';render()}
-$('claim').onclick=async()=>{if(!ready||!synced){say('Patientez, synchronisation en cours');return}
- if(mainDev&&!sure){sure=true;role();return}sure=false;
- try{if(!Object.keys(days).length){const old=await db.collection('data/users/'+uid+'/lists/days').get();for(const x of old.docs)await col.doc(x.id).set(JSON.parse(JSON.stringify(x.data())))}
-  await meta.set({device:dev});say('Cet appareil est maintenant le principal')}catch(e){say('Impossible, vérifiez la connexion et réessayez')}role()};
+const CFG=window.JG_CFG||{};let me=null,staff=[],writing=0,pulling=false,again=false,lk='',tk='';
+const HD={apikey:CFG.key,'Content-Type':'application/json'};if(String(CFG.key).startsWith('eyJ'))HD.Authorization='Bearer '+CFG.key;
+const rpc=async(fn,b)=>{const r=await fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:HD,body:JSON.stringify(b||{})});if(!r.ok)throw new Error('HTTP');return r.json()};
+const rest=async q=>{const r=await fetch(CFG.url+'/rest/v1/'+q,{headers:HD,cache:'no-store'});if(!r.ok)throw new Error('HTTP');return r.json()};
+const au=()=>({p_id:me.id,p_pin:me.pin}),chk=r=>{if(!r?.ok)throw new Error(r?.err||'ERR');return r};
+const ERR={AUTH:'Code incorrect',LOCKED:'Compte bloqué 10 minutes',FORBIDDEN:'Action non autorisée',EXISTS:'Déjà initialisé',PIN:'Code : 4 à 8 chiffres',DATE:'Date non autorisée',DATA:'Données invalides',NAME:'Nom invalide'};
+const emsg=e=>ERR[e.message]||'Hors ligne ou erreur serveur';
+const setRoles=()=>{main=gerant=me?.role==='gerant';distrib=me?.role==='distributeur'};
+const el=(t,p,...k)=>{const e=document.createElement(t);Object.assign(e,p||{});e.append(...k);return e};
+const rl=r=>r==='gerant'?'Gérant':'Distributeur';
+if(CFG.url)mvc={doc:id=>({set:m=>rpc('add_mvt',{...au(),p_doc:m}).then(chk).then(()=>pull(true)),delete:()=>rpc('del_mvt',{...au(),p_mid:id}).then(chk).then(()=>pull(true))})};
+async function pull(force){if(pulling){again=true;return}if(writing&&!force)return;pulling=true;
+ try{const[d,m,st]=await Promise.all([rest('days?select=d,doc&order=d.desc&limit=1000'),rest('mvts?select=doc&order=t.desc&limit=1000'),rpc('list_staff')]);
+  if(!(writing&&!force)){days=Object.fromEntries(d.map(x=>[x.d,x.doc]));Object.values(days).forEach(migrate);mvts=m.map(x=>x.doc);staff=st||[];
+   if(me&&!staff.some(s=>s.id===me.id)){me=null;sessionStorage.removeItem('jgme')}setRoles();ready=true;
+   try{localStorage.setItem('jgc',JSON.stringify({days,mvts,staff}))}catch(e){}
+   say('Synchronisé ✓ '+new Date().toLocaleTimeString('fr-FR').slice(0,5));render();drawLogin()}}
+ catch(e){say(ready?'Hors ligne : dernières données affichées, nouvel essai automatique':'Hors ligne : nouvel essai automatique')}
+ finally{pulling=false;if(again){again=false;pull(true)}}}
+function drawLogin(){const b=$('login');
+ if(!CFG.url){b.replaceChildren(el('small',{textContent:'Mode local : serveur non configuré (config.js).'}));return}
+ const k=JSON.stringify([ready,me?.id,staff.map(x=>x.id)]);if(k===lk){drawTeam();return}lk=k;b.replaceChildren();
+ if(!ready){b.append(el('small',{textContent:'Connexion au serveur…'}));return}
+ if(me){const o=el('button',{textContent:'Quitter'});o.onclick=()=>{me=null;sessionStorage.removeItem('jgme');setRoles();render();drawLogin()};
+  b.append(el('div',{className:'line'},el('strong',{textContent:(me.role==='gerant'?'✎ ':'🛢 ')+me.name+' · '+rl(me.role)}),o));drawTeam();return}
+ const nm=el('input',{placeholder:'Nom du gérant',maxLength:40}),sl=el('select'),pin=el('input',{type:'password',inputMode:'numeric',placeholder:'Code secret',maxLength:8,autocomplete:'off'}),go=el('button',{className:'go',textContent:staff.length?'Se connecter':'Créer le compte Gérant'});
+ staff.forEach(s=>sl.append(el('option',{value:s.id,textContent:s.name+' · '+rl(s.role)})));
+ b.append(el('strong',{textContent:staff.length?'Identification':'Première utilisation'}),staff.length?sl:nm,pin,go);
+ go.onclick=async()=>{go.disabled=true;try{let id;
+  if(!staff.length)id=chk(await rpc('bootstrap_gerant',{p_name:nm.value.trim(),p_pin:pin.value})).id;else id=sl.value;
+  const r=chk(await rpc('login',{p_id:id,p_pin:pin.value}));
+  me={id:r.id,name:r.name,role:r.role,pin:pin.value};sessionStorage.setItem('jgme',JSON.stringify(me));setRoles();await pull(true);lk='';drawLogin();render()}
+  catch(e){say(emsg(e));go.disabled=false}};
+ pin.onkeydown=e=>{if(e.key==='Enter')go.click()};drawTeam()}
+function drawTeam(){const t=$('team'),h=$('teamh'),ok=me?.role==='gerant',k=JSON.stringify([ok,staff]);if(k===tk)return;tk=k;t.replaceChildren();h.hidden=t.hidden=!ok;if(!ok)return;
+ const call=async(fn,b)=>{try{chk(await rpc(fn,{...au(),...b}));say('Enregistré ✓');await pull(true)}catch(e){say(emsg(e))}};
+ staff.forEach(s=>{const pn=el('input',{type:'password',inputMode:'numeric',placeholder:'Nouveau code',maxLength:8}),c=el('button',{textContent:'Changer le code'}),x=el('button',{textContent:'Retirer'});
+  c.onclick=()=>call('set_staff_pin',{p_target:s.id,p_newpin:pn.value});x.onclick=()=>s.id!==me.id&&call('deactivate_staff',{p_target:s.id});x.disabled=s.id===me.id;
+  t.append(el('div',{className:'box'},el('strong',{textContent:s.name+' · '+rl(s.role)}),pn,el('div',{className:'bar'},c,x)))});
+ const n=el('input',{placeholder:'Nom du distributeur',maxLength:40}),r=el('select',{},el('option',{value:'distributeur',textContent:'Distributeur'}),el('option',{value:'gerant',textContent:'Gérant'})),p=el('input',{type:'password',inputMode:'numeric',placeholder:'Code secret (4 à 8 chiffres)',maxLength:8}),a=el('button',{className:'go',textContent:'Ajouter'});
+ a.onclick=()=>call('add_staff',{p_name:n.value.trim(),p_role:r.value,p_newpin:p.value});
+ t.append(el('div',{className:'box'},el('strong',{textContent:'Nouvel utilisateur'}),n,r,p,a))}
+function local(){try{days=JSON.parse(localStorage.getItem('jg'))||{}}catch(e){}Object.values(days).forEach(migrate);try{mvts=JSON.parse(localStorage.getItem('jgm'))||[]}catch(e){}ready=main=gerant=true;say('Mode local : serveur non configuré');render();drawLogin()}
+
 let db;
-render();
-(async()=>{const c=window.claude;if(!c)return local();
- const [d0,user,d]=await Promise.all(['db','user','downloads'].map(n=>c.use(n)));db=d0;dl=d;
- if(!db)return local();
- owner=!!(user&&await user.isOwner());uid=user&&await user.id();
- const lost=()=>say('Synchronisation interrompue, rouvrez la page');
- col=db.collection('days');meta=db.doc('meta/main');role();
- col.onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;days=Object.fromEntries(s.docs.map(x=>[x.id,JSON.parse(JSON.stringify(x.data()))]));Object.values(days).forEach(migrate);ready=true;say('Synchronisé ✓');render()},lost);
- meta.onSnapshot(s=>{if(!s.exists&&s.metadata?.fromCache)return;mainDev=s.exists?s.data().device:null;main=owner&&mainDev===dev;synced=true;sure=false;role()},lost)})();
+const OPS={D:'Dépotage',C:'Chargement',V:'Distribution'},KIND={A:'Avion',P:'Purge',L:'Livraison'};
+const TANKS=G.slice(0,3).flatMap(g=>g[1]),FLEET=G[3][1],nm=id=>ALL.find(a=>a[0]===id)?.[1]||id;
+const stockOf=id=>{const t=ALL.find(a=>a[0]===id);return t?liters(t,get(day,id).v):0};
+const allowed=()=>gerant?['D','C','V']:distrib?['C','V']:[];
+const mday=()=>mvts.filter(m=>m.d===day).sort((a,b)=>a.t<b.t?-1:1);
+const opts=a=>a.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');
+function persistLocal(){try{localStorage.setItem('jgm',JSON.stringify(mvts))}catch(e){}}
+function buildForm(){
+ const f=$('mvform'),ops=allowed();formKey=ops.join()+opSel;f.replaceChildren();
+ if(!ops.length){f.textContent='Lecture seule : identifiez-vous (en haut) pour saisir des opérations.';return}
+ const bar=document.createElement('div');bar.className='bar';
+ ops.forEach(o=>{const b=document.createElement('button');b.textContent=OPS[o];if(o===opSel)b.setAttribute('aria-current','true');b.onclick=()=>{opSel=o;buildForm()};bar.append(b)});
+ const box=document.createElement('div');box.className='box';
+ const L='<label for="f_l">Litres</label><input id="f_l" inputmode="numeric"><small id="f_h"></small>';
+ box.innerHTML=({D:'<label for="f_cu">Cuve réceptrice</label><select id="f_cu">'+opts(TANKS)+'</select><label for="f_ref">Fournisseur / N° BL</label><input id="f_ref" maxlength="60">',
+ C:'<label for="f_cu">Cuve (source)</label><select id="f_cu">'+opts(TANKS)+'</select><label for="f_ci">Citerne (camion)</label><select id="f_ci">'+opts(FLEET)+'</select>',
+ V:'<label for="f_ci">Citerne (camion)</label><select id="f_ci">'+opts(FLEET)+'</select><label for="f_k">Destination</label><select id="f_k"><option value="A">Avion</option><option value="P">Purge</option><option value="L">Livraison</option></select><div id="f_t"><label for="f_ty" id="f_tl"></label><input id="f_ty" list="dl_ty" maxlength="40"><label for="f_no" id="f_nl"></label><input id="f_no" list="dl_no" maxlength="30"></div><datalist id="dl_ty"></datalist><datalist id="dl_no"></datalist>'})[opSel]+L+'<button class="go" id="f_ok">Enregistrer</button>';
+ f.append(bar,box);
+ const hint=()=>{const src=$('f_cu')&&opSel!=='D'?$('f_cu').value:$('f_ci')&&opSel==='V'?$('f_ci').value:'';$('f_h').textContent=src?'Stock mesuré : '+nf(stockOf(src))+' L':''};
+ const kind=()=>{const k=$('f_k').value;$('f_t').hidden=k==='P';$('f_tl').textContent=k==='A'?'Type d’avion':'Destinataire';$('f_nl').textContent=k==='A'?'N° de l’avion':'N° du bon (facultatif)'};
+ if(opSel==='V'){kind();$('f_k').onchange=kind;for(const[id,key]of[['dl_ty','ty'],['dl_no','no']])[...new Set(mvts.filter(m=>m[key]).map(m=>m[key]))].slice(-30).forEach(v=>{const o=document.createElement('option');o.value=v;$(id).append(o)})}
+ box.querySelectorAll('select').forEach(x=>x.addEventListener('change',hint));hint();
+ $('f_ok').onclick=addMv}
+async function addMv(){
+ const q=i=>$(i)?.value?.trim()||'',l=num(q('f_l'));
+ if(!(l>0)||l%1!==0){say('Litres : nombre entier positif');return}
+ if(!gerant&&day!==iso(new Date())){say('Distributeur : saisie sur le jour courant uniquement');return}
+ const m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:iso(new Date())+'T'+new Date().toTimeString().slice(0,5),d:day,op:opSel,l,r:gerant?'G':'D'};
+ if(opSel==='D'){m.cu=q('f_cu');m.ref=q('f_ref');if(!m.ref){say('Indiquez le fournisseur ou le N° BL');return}}
+ if(opSel==='C'){m.cu=q('f_cu');m.ci=q('f_ci')}
+ if(opSel==='V'){m.ci=q('f_ci');m.k=q('f_k');if(m.k!=='P'){m.ty=q('f_ty');m.no=q('f_no');if(!m.ty||(m.k==='A'&&!m.no)){say(m.k==='A'?'Indiquez le type et le numéro de l’avion':'Indiquez le destinataire');return}}}
+ const src=opSel==='D'?null:stockOf(opSel==='C'?m.cu:m.ci),warn=src!=null&&l>src;
+ if(mvc){try{await mvc.doc(m.id).set(m)}catch(e){say(emsg(e));return}}else{mvts.push(m);persistLocal()}
+ $('f_l').value='';say(warn?'Enregistré ✓ attention : supérieur au stock mesuré':'Enregistré ✓');render()}
+async function delMv(id){if(!gerant)return;if(sure2!==id){sure2=id;renderMv();return}sure2=null;
+ try{if(mvc)await mvc.doc(id).delete();else{mvts=mvts.filter(m=>m.id!==id);persistLocal()}}catch(e){say('Suppression refusée')}render()}
+function renderMv(){
+ if(!$('mvhead'))return;const ops=allowed();if(ops.length&&!ops.includes(opSel))opSel=ops[0];
+ if(formKey!==ops.join()+opSel)buildForm();
+ $('mvrole').textContent=gerant?'Gérant':distrib?'Distributeur':'Lecture seule';
+ const ms=mday(),sum=f=>ms.filter(f).reduce((a,m)=>a+m.l,0);
+ const chip=(st,n,v)=>`<span class="chip" data-st="${st}">${n} ${nf(v)} L</span>`;
+ $('mvhead').innerHTML='<div class="box">'+chip('D','Reçu',sum(m=>m.op==='D'))+chip('M','Chargé',sum(m=>m.op==='C'))+chip('A','Distribué avions',sum(m=>m.op==='V'&&m.k==='A'))+chip('I','Purge / livraison',sum(m=>m.op==='V'&&m.k!=='A'))+'</div>';
+ const list=$('mvlist');list.replaceChildren();
+ if(!ms.length){const p=document.createElement('small');p.textContent='Aucune opération ce jour.';list.append(p)}
+ ms.forEach(m=>{const b=document.createElement('div');b.className='box mv';const a=document.createElement('small'),c=document.createElement('div'),e=document.createElement('b');
+  a.textContent=m.t.slice(11);
+  const d=m.op==='D'?nm(m.cu)+' ← '+(m.ref||'Compagnie'):m.op==='C'?nm(m.cu)+' → '+nm(m.ci):nm(m.ci)+' → '+KIND[m.k]+(m.ty?' '+m.ty:'')+(m.no?' '+m.no:'');
+  const s1=document.createElement('strong');s1.textContent=OPS[m.op];const s2=document.createElement('small');s2.textContent=d+' · '+(m.un||(m.r==='G'?'Gérant':'Distributeur'));c.append(s1,s2);
+  e.textContent=nf(m.l)+' L';const r=document.createElement('div');r.style.textAlign='right';r.append(e);
+  if(gerant){const x=document.createElement('button');x.className='x';x.textContent=sure2===m.id?'Confirmer ?':'✕';x.setAttribute('aria-label','Supprimer');x.onclick=()=>delMv(m.id);r.append(x)}
+  b.append(a,c,r);list.append(b)});
+ const pd=shift(day,-1),fl=id=>{let i=0,o=0;ms.forEach(m=>{if(m.op==='D'&&m.cu===id)i+=m.l;if(m.op==='C'&&m.cu===id)o+=m.l;if(m.op==='C'&&m.ci===id)i+=m.l;if(m.op==='V'&&m.ci===id)o+=m.l});return[i,o]};
+ const rows=ALL.filter(t=>get(pd,t[0]).v!=null&&get(day,t[0]).v!=null).map(t=>{const[i,o]=fl(t[0]),th=liters(t,get(pd,t[0]).v)+i-o,re=liters(t,get(day,t[0]).v);return{t,i,o,th,re,e:re-th,fresh:get(day,t[0]).from===day}}).filter(r=>r.i||r.o||Math.abs(r.e)>=1);
+ const ctl=$('mvctl');ctl.replaceChildren();
+ if(!rows.length){const p=document.createElement('small');p.textContent='Rien à contrôler : aucun mouvement ni écart.';ctl.append(p)}
+ rows.forEach(r=>{const b=document.createElement('div');b.className='box';const h=document.createElement('div');h.className='line';const n=document.createElement('strong'),v=document.createElement('b');n.textContent=r.t[1];
+  v.textContent=r.fresh?signed(r.e)+' L':'relevé à saisir';if(!r.fresh||Math.abs(r.e)>Math.max(50,r.t[3]*.005))v.className='neg';h.append(n,v);
+  const s=document.createElement('small');s.textContent='Théorique '+nf(r.th)+' L · Relevé '+nf(r.re)+' L · Entrées '+nf(r.i)+' · Sorties '+nf(r.o);b.append(h,s);ctl.append(b)})}
+
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sh=id=>nm(id).slice(-3),STC={D:'#1f9d72',M:'#2f6fd0',A:'#e09a16',I:'#d64b3c'},fmtD=d=>d.split('-').reverse().join('/');
+const who=m=>m.un||(m.r==='G'?'Gérant':'Distributeur');
+const vdesc=m=>m.k==='P'?'Purge':(m.k==='L'?'Livraison ':'')+((m.ty||'')+' '+(m.no||'')).trim();
+function reportText(){const ms=mday(),L=['Fiche du '+fmtD(day),'','CUVES'];
+ TANKS.forEach(t=>{const v=get(day,t[0]).v;L.push(t[1]+' : '+(v==null?'—':nf(liters(t,v))+' L')+stl(t))});
+ L.push('','CAMIONS');FLEET.forEach(t=>L.push(sh(t[0])+' : '+nf(liters(t,get(day,t[0]).v))+' L'+stl(t)));
+ L.push('','Total : '+nf(total(day))+' L','','MOUVEMENTS');
+ ms.forEach(m=>L.push(m.op==='D'?'Dépotage '+nf(m.l)+' L >> '+nm(m.cu)+(m.ref?' ('+m.ref+')':''):m.op==='C'?'Chargement '+nf(m.l)+' L : '+nm(m.cu)+' >> '+sh(m.ci):'Distribution '+sh(m.ci)+' : '+nf(m.l)+' L : '+vdesc(m)));
+ if(!ms.length)L.push('Aucune opération');return L.join('\n')}
+function renderFiche(){const box=$('fj');if(!box)return;
+ const ms=mday(),sum=a=>a.reduce((x,m)=>x+m.l,0),D=ms.filter(m=>m.op==='D'),C=ms.filter(m=>m.op==='C'),V=ms.filter(m=>m.op==='V');
+ const names=[...new Set(ms.map(who))],measured=ALL.filter(t=>get(day,t[0]).from===day).length;
+ const row=(t,lab)=>{const g=get(day,t[0]),st=stOf(t);return `<div class="fr${g.from!==day?' old':''}"><span>${esc(lab)}${st!=='D'?`<span class="tag" style="background:${STC[st]}">${SL[st]}</span>`:''}</span><b>${g.v==null?'—':nf(liters(t,g.v))+' L'}</b></div>`};
+ const meta=m=>`<small class="mt">${esc(m.t.slice(11))} · ${esc(who(m))}</small>`;
+ const sec=(lab,tot,html)=>`<div class="mr"><div class="ml">${lab}${tot?`<small>${nf(tot)} L</small>`:''}</div><div class="mc">${html||'<span class="mut">—</span>'}</div></div>`;
+ const vrows=FLEET.map(t=>[t,V.filter(m=>m.ci===t[0])]).filter(x=>x[1].length).map(([t,a])=>sec(esc(sh(t[0])),sum(a),a.map(m=>`<div class="ln"><b>${nf(m.l)} L</b> : ${esc(vdesc(m))}${meta(m)}</div>`).join(''))).join('');
+ box.innerHTML=`<small class="mut">Relevés du matin saisis : ${measured}/${ALL.length}${measured?'':' · valeurs reportées du dernier relevé'}</small>
+<div class="fx"><div class="fh"><span>Distributeur<b>${esc(names.join(', ')||'—')}</b></span><span>Qté totale<b>${nf(total(day))} L</b></span></div>
+<div class="fg"><div class="fc"><div class="ft">Cuves</div>${TANKS.map(t=>row(t,t[1])).join('')}</div><div class="fc"><div class="ft">Camions</div>${FLEET.map(t=>row(t,sh(t[0]))).join('')}</div></div>
+<div class="fs">Mouvements</div>
+${sec('Dépotage',sum(D),D.map(m=>`<div class="ln"><b>${nf(m.l)} L</b> ›› ${esc(nm(m.cu))}${m.ref?` <small class="mut">${esc(m.ref)}</small>`:''}${meta(m)}</div>`).join(''))}
+${sec('Chargement',sum(C),C.map(m=>`<div class="ln"><b>${nf(m.l)} L</b> : ${esc(nm(m.cu))} ›› ${esc(sh(m.ci))}${meta(m)}</div>`).join(''))}
+${sec('Distribution',sum(V),'')}${vrows}</div>`}
+{const r0=render;render=()=>{r0();renderMv();renderFiche()}}
+
+render();drawLogin();
+(async()=>{if(!CFG.url)return local();
+ try{const c=JSON.parse(localStorage.getItem('jgc')||'null');if(c&&c.days){days=c.days;mvts=c.mvts||[];staff=c.staff||[];ready=true;render();drawLogin()}}catch(e){}
+ try{const m=JSON.parse(sessionStorage.getItem('jgme')||'null');if(m){const r=await rpc('login',{p_id:m.id,p_pin:m.pin});if(r?.ok){me={...m,name:r.name,role:r.role};setRoles()}}}catch(e){}
+ await pull(true);setInterval(()=>{if(!document.hidden)pull()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})})();
 let cur=today;const roll=()=>{const n=iso(new Date());if(n===cur)return;if(day===cur)day=n;cur=n;render()};
 document.addEventListener('visibilitychange',roll);setInterval(roll,30000);
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
